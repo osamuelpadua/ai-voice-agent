@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VoxAgent — Voice AI Agents That Sound Human</title>
+  <meta name="description" content="VoxAgent builds voice AI agents that handle customer service over WhatsApp and phone — natural, human-like conversations, available 24/7 and built to scale." />
+
+  <!-- Google Fonts: Fraunces (serif headlines) + Lato (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            // Earthy, desaturated greens — trustworthy & corporate
+            charcoal: '#1F2A24',
+            forest:   '#33413A',
+            pine:     '#3E5C4B',
+            moss:     '#5A7D63',
+            sage:     '#7A9B82',
+            fern:     '#A9C0A3',
+            mist:     '#D6E0D2',
+            // Warm neutrals
+            cream:    '#FBFAF6',
+            sand:     '#F5F3EC',
+            linen:    '#EAE7DC',
+            // Subtle earthy gold accent for keywords
+            gold:     '#B08D57',
+          },
+          fontFamily: {
+            fraunces: ['Fraunces', 'Georgia', 'serif'],
+            lato: ['Lato', 'system-ui', 'sans-serif'],
+          },
+          borderRadius: {
+            '4xl': '2rem',
+          },
+          boxShadow: {
+            soft: '0 20px 50px -20px rgba(31, 42, 36, 0.25)',
+            glow: '0 0 60px -10px rgba(90, 125, 99, 0.45)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body class="font-lato bg-cream text-forest antialiased">
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="fixed top-0 inset-x-0 z-50 site-header">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Logo -->
+        <a href="#" class="flex items-center gap-2.5 group">
+          <span class="logo-mark" aria-hidden="true"></span>
+          <span class="font-fraunces text-2xl font-semibold text-charcoal tracking-tight">Vox<span class="text-moss">Agent</span></span>
+        </a>
+
+        <!-- Desktop nav -->
+        <nav class="hidden md:flex items-center gap-9 text-sm font-medium text-forest/80">
+          <a href="#benefits" class="nav-link">Benefits</a>
+          <a href="#how" class="nav-link">How it works</a>
+          <a href="#integrations" class="nav-link">Integrations</a>
+        </nav>
+
+        <div class="flex items-center gap-4">
+          <a href="#demo" class="hidden sm:inline-block text-sm font-semibold text-charcoal hover:text-moss transition-colors">Sign in</a>
+          <a href="#demo" class="btn-primary text-sm">Book a demo</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===================== HERO ===================== -->
+    <section class="relative overflow-hidden hero-bg pt-36 pb-24 lg:pt-44 lg:pb-32">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-16 lg:gap-12 items-center">
+
+          <!-- Left: copy -->
+          <div class="reveal">
+            <span class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Voice AI for customer service
+            </span>
+
+            <h1 class="font-fraunces text-charcoal text-5xl sm:text-6xl lg:text-[4.25rem] leading-[1.05] tracking-tight mt-6">
+              Customer service that sounds
+              <span class="italic font-light text-moss"> genuinely human</span>.
+              <span class="text-gold font-medium">24/7.</span>
+            </h1>
+
+            <p class="mt-7 text-lg text-forest/75 max-w-xl leading-relaxed">
+              VoxAgent answers every call and WhatsApp message with a natural,
+              lifelike voice — resolving requests, booking meetings and syncing to
+              your CRM, without keeping a single customer waiting.
+            </p>
+
+            <div class="mt-9 flex flex-col sm:flex-row gap-4">
+              <a href="#demo" class="btn-primary text-base justify-center">Book a demo</a>
+              <a href="#hero-player" class="btn-ghost text-base justify-center">
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                Hear a sample
+              </a>
+            </div>
+
+            <!-- Trust row -->
+            <div class="mt-12">
+              <p class="text-xs uppercase tracking-[0.18em] text-forest/50 font-semibold">Trusted by modern support teams</p>
+              <div class="mt-4 flex flex-wrap items-center gap-x-8 gap-y-3 text-forest/40 font-fraunces text-lg font-medium">
+                <span>Northwind</span>
+                <span>Lumen&nbsp;Co</span>
+                <span>Aster&nbsp;Health</span>
+                <span>Vireo</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: reactive waveform demo -->
+          <div class="reveal reveal-delay">
+            <div id="hero-player" class="voice-card shadow-soft">
+              <!-- Glow backdrop -->
+              <div class="voice-card-glow" aria-hidden="true"></div>
+
+              <div class="relative">
+                <!-- Call header -->
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-3">
+                    <span class="avatar-ring">
+                      <svg class="w-5 h-5 text-cream" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 14a4 4 0 0 0 4-4V6a4 4 0 1 0-8 0v4a4 4 0 0 0 4 4Zm6-4a6 6 0 0 1-12 0H4a8 8 0 0 0 7 7.94V22h2v-4.06A8 8 0 0 0 20 10h-2Z"/></svg>
+                    </span>
+                    <div>
+                      <p class="font-fraunces text-cream text-lg leading-none">Ava · VoxAgent</p>
+                      <p class="text-fern/80 text-xs mt-1 flex items-center gap-1.5">
+                        <span class="live-dot"></span> Live call · 00:47
+                      </p>
+                    </div>
+                  </div>
+                  <span class="text-fern/60 text-xs font-semibold tracking-wide">EN · US</span>
+                </div>
+
+                <!-- Reactive waveform -->
+                <div class="waveform" role="img" aria-label="Animated voice waveform representing a live conversation">
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                  <span></span><span></span><span></span><span></span><span></span>
+                </div>
+
+                <!-- Transcript bubble -->
+                <div class="transcript">
+                  <p class="text-fern/70 text-xs mb-1">Customer</p>
+                  <p class="text-cream/90 text-sm leading-relaxed">"Hi, can I move my appointment to Thursday afternoon?"</p>
+                </div>
+                <div class="transcript transcript-agent">
+                  <p class="text-fern/70 text-xs mb-1">Ava</p>
+                  <p class="text-cream/90 text-sm leading-relaxed">"Of course — I've got Thursday at 3:30 open. Shall I book that for you?"</p>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-between mt-6">
+                  <div class="flex items-center gap-3">
+                    <button class="play-btn" aria-label="Play sample">
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                    </button>
+                    <span class="text-fern/70 text-xs">Natural voice · 0.4s latency</span>
+                  </div>
+                  <span class="text-fern/50 text-xs">Powered by VoxAgent</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BENEFITS ===================== -->
+    <section id="benefits" class="section-benefits py-24 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="section-eyebrow">Why teams choose VoxAgent</p>
+          <h2 class="font-fraunces text-charcoal text-4xl lg:text-5xl leading-tight tracking-tight mt-3">
+            Support that never sleeps, and never sounds like a
+            <span class="italic text-moss font-light">robot</span>.
+          </h2>
+        </div>
+
+        <div class="mt-14 grid md:grid-cols-3 gap-6">
+          <!-- Card 1 -->
+          <article class="benefit-card reveal">
+            <span class="benefit-icon">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </span>
+            <h3 class="font-fraunces text-2xl text-charcoal mt-6">24/7 availability</h3>
+            <p class="mt-3 text-forest/70 leading-relaxed">
+              Every call and message is answered instantly — nights, weekends and
+              peak hours included. No queues, no voicemail, no missed leads.
+            </p>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="benefit-card reveal reveal-delay">
+            <span class="benefit-icon">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 10h.01M12 10h.01M16 10h.01"/></svg>
+            </span>
+            <h3 class="font-fraunces text-2xl text-charcoal mt-6">Human-like conversation</h3>
+            <p class="mt-3 text-forest/70 leading-relaxed">
+              Lifelike voices with natural pacing, tone and interruptions. Customers
+              feel heard — most never realise they're talking to AI.
+            </p>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="benefit-card reveal reveal-delay-2">
+            <span class="benefit-icon">
+              <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3 8 4-16 3 8h4"/></svg>
+            </span>
+            <h3 class="font-fraunces text-2xl text-charcoal mt-6">Effortless scalability</h3>
+            <p class="mt-3 text-forest/70 leading-relaxed">
+              Handle one conversation or ten thousand at once. VoxAgent scales with
+              demand automatically — no hiring, no training, no overtime.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== HOW IT WORKS ===================== -->
+    <section id="how" class="section-how py-24 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="max-w-2xl reveal">
+          <p class="section-eyebrow">How it works</p>
+          <h2 class="font-fraunces text-charcoal text-4xl lg:text-5xl leading-tight tracking-tight mt-3">
+            Live in <span class="text-moss">four simple steps</span>.
+          </h2>
+          <p class="mt-4 text-lg text-forest/70">From connection to conversation, most teams go live in under a week.</p>
+        </div>
+
+        <div class="mt-16 grid md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 how-grid">
+          <!-- Step 1 -->
+          <div class="step reveal">
+            <span class="step-num">01</span>
+            <h3 class="font-fraunces text-xl text-charcoal mt-5">Connect your channels</h3>
+            <p class="mt-2 text-forest/70 leading-relaxed text-[0.95rem]">
+              Link WhatsApp and your phone numbers through Twilio in a few clicks.
+            </p>
+          </div>
+          <!-- Step 2 -->
+          <div class="step reveal reveal-delay">
+            <span class="step-num">02</span>
+            <h3 class="font-fraunces text-xl text-charcoal mt-5">Train on your business</h3>
+            <p class="mt-2 text-forest/70 leading-relaxed text-[0.95rem]">
+              Upload your docs and FAQs. The agent learns your tone, products and rules.
+            </p>
+          </div>
+          <!-- Step 3 -->
+          <div class="step reveal reveal-delay-2">
+            <span class="step-num">03</span>
+            <h3 class="font-fraunces text-xl text-charcoal mt-5">Agent goes live</h3>
+            <p class="mt-2 text-forest/70 leading-relaxed text-[0.95rem]">
+              VoxAgent answers calls and chats, resolving requests in real time.
+            </p>
+          </div>
+          <!-- Step 4 -->
+          <div class="step reveal reveal-delay-3">
+            <span class="step-num">04</span>
+            <h3 class="font-fraunces text-xl text-charcoal mt-5">Sync to your CRM</h3>
+            <p class="mt-2 text-forest/70 leading-relaxed text-[0.95rem]">
+              Every conversation, contact and outcome flows straight into HubSpot or Salesforce.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== INTEGRATIONS ===================== -->
+    <section id="integrations" class="section-integrations py-24 lg:py-28">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-12 items-center">
+          <div class="reveal">
+            <p class="section-eyebrow">Integrations</p>
+            <h2 class="font-fraunces text-charcoal text-4xl lg:text-5xl leading-tight tracking-tight mt-3">
+              Plug into the tools you
+              <span class="italic text-moss font-light">already use</span>.
+            </h2>
+            <p class="mt-5 text-lg text-forest/70 max-w-lg leading-relaxed">
+              VoxAgent connects natively to your messaging, telephony and CRM stack —
+              so conversations and data stay in sync, automatically.
+            </p>
+            <a href="#demo" class="btn-primary text-base mt-8 inline-flex">See all integrations</a>
+          </div>
+
+          <div class="grid grid-cols-2 gap-5 reveal reveal-delay">
+            <!-- WhatsApp -->
+            <div class="integration-card">
+              <span class="integration-logo bg-[#25D366]/10 text-[#1DA851]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.47 14.38c-.3-.15-1.74-.86-2.01-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.64.07-.3-.15-1.25-.46-2.38-1.47-.88-.79-1.47-1.76-1.64-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.34.44-.51.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.9-2.19-.24-.57-.48-.5-.66-.5-.17 0-.37-.03-.56-.03-.2 0-.52.07-.79.37-.27.3-1.04 1.01-1.04 2.47s1.06 2.87 1.21 3.07c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.62.71.23 1.36.19 1.87.12.57-.09 1.74-.71 1.99-1.4.25-.69.25-1.28.17-1.4-.07-.13-.27-.2-.56-.35ZM12.02 2C6.5 2 2.03 6.48 2.03 12c0 1.77.46 3.45 1.27 4.91L2 22l5.25-1.38A9.93 9.93 0 0 0 12.02 22C17.55 22 22 17.52 22 12S17.55 2 12.02 2Z"/></svg>
+              </span>
+              <div>
+                <p class="font-fraunces text-lg text-charcoal">WhatsApp</p>
+                <p class="text-sm text-forest/60">Business messaging</p>
+              </div>
+            </div>
+
+            <!-- Twilio -->
+            <div class="integration-card">
+              <span class="integration-logo bg-[#F22F46]/10 text-[#F22F46]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 17.5A7.5 7.5 0 1 1 12 4.5a7.5 7.5 0 0 1 0 15Zm2.2-9.4a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 0 1 0-3.7Zm-4.4 0a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 0 1 0-3.7Zm4.4-4.4a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 0 1 0-3.7Zm-4.4 0a1.85 1.85 0 1 1 0 3.7 1.85 1.85 0 0 1 0-3.7Z"/></svg>
+              </span>
+              <div>
+                <p class="font-fraunces text-lg text-charcoal">Twilio</p>
+                <p class="text-sm text-forest/60">Voice & telephony</p>
+              </div>
+            </div>
+
+            <!-- HubSpot -->
+            <div class="integration-card">
+              <span class="integration-logo bg-[#FF7A59]/10 text-[#FF7A59]">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 8.4V5.9a1.9 1.9 0 1 0-1.5 0v2.5a5.7 5.7 0 0 0-2.7 1.2L6.9 4.8a2.1 2.1 0 1 0-1.2 1.5l6.3 4.7a5.6 5.6 0 0 0-.9 3 5.7 5.7 0 1 0 6.4-5.6Zm-1.1 8.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></svg>
+              </span>
+              <div>
+                <p class="font-fraunces text-lg text-charcoal">HubSpot</p>
+                <p class="text-sm text-forest/60">CRM & marketing</p>
+              </div>
+            </div>
+
+            <!-- Salesforce -->
+            <div class="integration-card">
+              <span class="integration-logo bg-[#00A1E0]/10 text-[#00A1E0]">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10 6.5a3.3 3.3 0 0 1 5.7-.9 4 4 0 0 1 5.3 3.8 3.7 3.7 0 0 1-1.5 7.1 3.5 3.5 0 0 1-4.6 1.4A3.8 3.8 0 0 1 8.4 18a3.4 3.4 0 0 1-4.9-3 3.4 3.4 0 0 1 2-3.1A3.6 3.6 0 0 1 10 6.5Z"/></svg>
+              </span>
+              <div>
+                <p class="font-fraunces text-lg text-charcoal">Salesforce</p>
+                <p class="text-sm text-forest/60">Enterprise CRM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FINAL CTA ===================== -->
+    <section id="demo" class="cta-section py-24 lg:py-32">
+      <div class="max-w-4xl mx-auto px-6 lg:px-8 text-center reveal">
+        <span class="cta-eyebrow">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Ready when you are
+        </span>
+        <h2 class="font-fraunces text-cream text-4xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mt-6">
+          Give your customers a voice
+          <span class="italic font-light text-fern">they'll love</span>.
+        </h2>
+        <p class="mt-6 text-lg text-mist/80 max-w-2xl mx-auto leading-relaxed">
+          See VoxAgent handle a live call in your own workflow. Book a 20-minute demo
+          and hear the difference natural voice AI makes.
+        </p>
+        <div class="mt-10 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="#" class="btn-light text-base justify-center">Schedule a demo</a>
+          <a href="#" class="btn-outline text-base justify-center">Talk to sales</a>
+        </div>
+        <p class="mt-6 text-sm text-mist/60">No credit card required · Setup in under a week</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-charcoal text-mist/70">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-1">
+          <a href="#" class="flex items-center gap-2.5">
+            <span class="logo-mark logo-mark-light" aria-hidden="true"></span>
+            <span class="font-fraunces text-xl font-semibold text-cream">Vox<span class="text-fern">Agent</span></span>
+          </a>
+          <p class="mt-4 text-sm text-mist/50 max-w-xs leading-relaxed">
+            Human-like voice AI agents for customer service over WhatsApp and phone.
+          </p>
+        </div>
+
+        <div>
+          <p class="footer-heading">Product</p>
+          <ul class="footer-list">
+            <li><a href="#benefits">Benefits</a></li>
+            <li><a href="#how">How it works</a></li>
+            <li><a href="#integrations">Integrations</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Company</p>
+          <ul class="footer-list">
+            <li><a href="#">About</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-heading">Legal</p>
+          <ul class="footer-list">
+            <li><a href="#">Privacy</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Security</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-14 pt-8 border-t border-mist/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-sm text-mist/40">© 2026 VoxAgent, Inc. All rights reserved.</p>
+        <div class="flex items-center gap-5 text-mist/40">
+          <a href="#" class="hover:text-fern transition-colors" aria-label="LinkedIn">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3zM10 9h3.8v1.7h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.65 4.78 6.1V21h-4v-5.4c0-1.29-.02-2.95-1.8-2.95-1.8 0-2.07 1.4-2.07 2.85V21h-4z"/></svg>
+          </a>
+          <a href="#" class="hover:text-fern transition-colors" aria-label="X">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.9 2H22l-7.2 8.3L23 22h-6.6l-5.2-6.8L5.3 22H2l7.7-8.9L1.5 2h6.8l4.7 6.2L18.9 2Zm-1.2 18h1.8L7.1 3.9H5.2z"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Minimal JS: scroll reveal (respects prefers-reduced-motion) -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var els = document.querySelectorAll('.reveal');
+      if (reduce || !('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
